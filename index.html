@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Інтерактивний локальний тренажер формул з фізики для НМТ: інтерактивні карти думок (mindmaps), флеш-картки типу Quizlet, гра на відповідність та довідник формул.">
+  <title>НМТ Фізика: Інтерактивні Формули</title>
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- KaTeX for math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- Header Section with Navigation -->
+  <header>
+    <div class="logo" id="logo-refresh">
+      <div class="logo-icon">Φ</div>
+      <span>НМТ Фізика</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 1rem;">
+      <button class="theme-toggle-btn" id="theme-toggle" title="Змінити тему">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+      </button>
+      <nav>
+        <button class="nav-btn active" data-target="mindmap-section" id="nav-mindmap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3m0 14v3M2 12h3m14 0h3M18.4 5.6l-2.1 2.1m-8.6 8.6l-2.1 2.1m12.8 0l-2.1-2.1m-8.6-8.6L3.6 5.6"></path></svg>
+          Карта Думок
+        </button>
+        <button class="nav-btn" data-target="flashcard-section" id="nav-flashcards">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+          Флеш-картки
+        </button>
+        <button class="nav-btn" data-target="game-section" id="nav-game">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M6 12h4m-2-2v4m10-2h.01M15 10h.01"></path></svg>
+          Гра на Відповідність
+        </button>
+        <button class="nav-btn" data-target="explorer-section" id="nav-explorer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          Довідник Формул
+        </button>
+        <button class="nav-btn" data-target="history-mindmap-section" id="nav-history-mindmap" style="border-left: 2px solid rgba(255,255,255,0.1); margin-left: 0.5rem; padding-left: 1rem;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+          Історія: Карта
+        </button>
+        <button class="nav-btn" data-target="history-table-section" id="nav-history-table">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M3 15h18M9 3v18"></path></svg>
+          Історія: Таблиця
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Areas -->
+  <main>
+
+    <!-- 1. MINDMAP VIEW -->
+    <section id="mindmap-section" class="view-section active">
+      <div class="mindmap-container" id="mindmap-container">
+        <svg class="mindmap-svg" id="mindmap-svg"></svg>
+        <!-- Nodes will be rendered here dynamically -->
+      </div>
+      <div class="mindmap-instructions">
+        💡 Натисніть на тему, щоб розгорнути її підтеми. Натисніть на підтему, щоб відкрити її формули в довіднику.
+      </div>
+    </section>
+
+    <!-- 2. FLASHCARDS VIEW -->
+    <section id="flashcard-section" class="view-section">
+      <div class="flashcard-layout">
+        
+        <!-- Category Pill selectors -->
+        <div class="topic-selector-container" id="card-topic-selectors">
+          <button class="pill-btn active" data-topic="all" style="--active-bg: var(--color-accent); --active-glow: rgba(139, 92, 246, 0.3)">Усі теми</button>
+          <button class="pill-btn" data-topic="mechanics" style="--active-bg: var(--color-mech); --active-glow: var(--color-mech-glow)">Механіка</button>
+          <button class="pill-btn" data-topic="thermodynamics" style="--active-bg: var(--color-therm); --active-glow: var(--color-therm-glow)">МКТ та Термодинаміка</button>
+          <button class="pill-btn" data-topic="electrodynamics" style="--active-bg: var(--color-elec); --active-glow: var(--color-elec-glow)">Електродинаміка</button>
+          <button class="pill-btn" data-topic="oscillations_waves" style="--active-bg: var(--color-waves); --active-glow: var(--color-waves-glow)">Коливання та хвилі</button>
+          <button class="pill-btn" data-topic="quantum_nuclear" style="--active-bg: var(--color-quantum); --active-glow: var(--color-quantum-glow)">Квантова фізика</button>
+        </div>
+
+        <!-- Progress Tracker -->
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill" id="card-progress-bar"></div>
+        </div>
+
+        <!-- 3D Card Area -->
+        <div class="card-deck" id="card-deck">
+          <!-- Flashcard is rendered here dynamically -->
+        </div>
+
+        <!-- Deck Navigation and Shuffling -->
+        <div class="card-controls">
+          <button class="control-btn" id="btn-prev">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            Назад
+          </button>
+          <div class="card-counter" id="card-counter">1 / 10</div>
+          <button class="control-btn" id="btn-next">
+            Далі
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+
+        <!-- Collapsible Details Panel for Flashcard (keeps card back lightweight) -->
+        <div class="card-details-panel" id="card-details-panel" style="display: none;">
+          <h4 style="font-size: 0.95rem; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem; color: #fff;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            Деталі та розшифровка формули
+          </h4>
+          <div class="variables-breakdown" id="card-details-variables" style="max-width: 100%; margin-bottom: 0.8rem;">
+            <!-- Loaded dynamically -->
+          </div>
+          <div class="pitfall-box" id="card-details-pitfalls" style="margin-top: 0.8rem; display: none;">
+            <!-- Loaded dynamically -->
+          </div>
+          <div class="example-box" id="card-details-example" style="margin-top: 0.8rem; display: none;">
+            <!-- Loaded dynamically -->
+          </div>
+        </div>
+
+        <!-- Review / Learn buttons -->
+        <div class="action-buttons">
+          <button class="action-btn btn-wrong" id="btn-mark-wrong" title="Повторити ще раз">
+            ✖
+          </button>
+          <button class="control-btn" id="btn-shuffle" style="padding: 0.7rem 1.8rem;">
+            🔀 Перемішати
+          </button>
+          <button class="control-btn" id="btn-toggle-details" style="padding: 0.7rem 1.4rem;">
+            📋 Деталі
+          </button>
+          <button class="action-btn btn-correct" id="btn-mark-correct" title="Вже знаю">
+            ✔
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. MATCHING GAME VIEW -->
+    <section id="game-section" class="view-section">
+      <div class="game-layout">
+        
+        <div class="game-header">
+          <div class="game-stat">Час: <span id="game-timer">00:00</span></div>
+          <div class="game-stat">Найкращий час: <span id="game-best-time">--:--</span></div>
+          <button class="game-btn" id="btn-game-restart">Почати заново</button>
+        </div>
+
+        <!-- Grid with Cards -->
+        <div class="game-grid" id="game-grid">
+          <!-- Game cards will be injected here -->
+        </div>
+
+        <!-- Victory display -->
+        <div class="game-victory-screen" id="game-victory" style="display: none;">
+          <h2 class="victory-title">Вітаємо! 🎉</h2>
+          <p class="victory-time">Ви поєднали всі формули за <span id="victory-score">00:00</span></p>
+          <button class="game-btn" id="btn-victory-restart">Грати ще раз</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. FORMULA EXPLORER VIEW -->
+    <section id="explorer-section" class="view-section">
+      <div class="explorer-layout">
+        
+        <!-- Sidebar with Formula Search and List -->
+        <aside class="explorer-sidebar">
+          <div class="search-container">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" class="search-input" id="explorer-search" placeholder="Пошук формул...">
+          </div>
+          <div class="formula-list-container" id="explorer-formula-list">
+            <!-- Populated dynamically -->
+          </div>
+        </aside>
+
+        <!-- Right Side: Details Pane -->
+        <div class="explorer-display" id="explorer-display-pane">
+          <!-- Selected Formula Detail Panel will be here -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. HISTORY MINDMAP VIEW -->
+    <section id="history-mindmap-section" class="view-section">
+      <div class="history-mindmap-container" id="history-mindmap-container">
+        <!-- Rendered dynamically -->
+      </div>
+      <div class="mindmap-instructions">
+        💡 Натисніть на епоху, щоб побачити ключові події. Натисніть на подію, щоб відкрити деталі.
+      </div>
+    </section>
+
+    <!-- 6. HISTORY TABLE VIEW -->
+    <section id="history-table-section" class="view-section">
+      <div class="history-table-layout">
+        <div class="history-filter-bar" id="history-filter-bar">
+          <button class="pill-btn active" data-part="all" style="--active-bg: #6366f1; --active-glow: rgba(99,102,241,0.3)">Усі теми</button>
+        </div>
+        <div class="history-table-container" id="history-table-container">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- JS Scripts -->
+  <script defer src="history_data.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
